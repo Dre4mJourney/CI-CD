@@ -1,120 +1,198 @@
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-      --code-bg: #0b1120;
-    }
+:root {
+  --bg: #090d16;
+  --bg-grid: rgba(56, 189, 248, 0.03);
+  --card: #111827;
+  --card-hover: #162033;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent-cicd: #38bdf8;   /* Azul Ciano para CI/CD */
+  --accent-git: #a855f7;    /* Roxo para Git/GitHub */
+  --border: #1e293b;
+  --border-hover: #334155;
+  --code-bg: #06090f;
+  --code-text: #7dd3fc;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 2rem 1rem;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  /* Padrão sutil de grade técnica no fundo */
+  background-image: 
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 3rem 1.25rem;
+}
 
-    header {
-      text-align: center;
-      margin-bottom: 3rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+}
 
-    header h1 {
-      font-size: 2.2rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
+/* Cabeçalho */
+header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  padding: 2rem 1rem;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
 
-    header p {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
+header h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent-cicd), var(--accent-git));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+}
 
-    .section-title {
-      font-size: 1.5rem;
-      margin: 2.5rem 0 1.2rem;
-      padding-left: 0.75rem;
-      border-left: 4px solid var(--accent);
-      color: #fff;
-    }
+header p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
 
-    .qa-card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin-bottom: 1.25rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
+/* Títulos das Seções */
+.section-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 3rem 0 1.5rem;
+  padding: 0.4rem 0 0.4rem 1rem;
+  border-left: 4px solid var(--accent-cicd);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+}
 
-    .qa-card:hover {
-      border-color: var(--accent);
-    }
+/* Muda a cor da borda da Parte 2 (Git & GitHub) automaticamente */
+.section-title:nth-of-type(2) {
+  border-left-color: var(--accent-git);
+}
 
-    .qa-card h3 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
+/* Cards de Perguntas e Respostas */
+.qa-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
 
-    .qa-card p, .qa-card ul {
-      color: var(--text);
-      margin-bottom: 0.85rem;
-    }
+.qa-card:hover {
+  transform: translateY(-2px);
+  background-color: var(--card-hover);
+  border-color: var(--border-hover);
+}
 
-    .qa-card ul {
-      padding-left: 1.4rem;
-    }
+.qa-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
 
-    .qa-card li {
-      margin-bottom: 0.35rem;
-    }
+/* Destaque colorido no número da pergunta */
+.qa-card h3::first-letter {
+  color: var(--accent-cicd);
+}
 
-    code {
-      background-color: var(--code-bg);
-      color: #7dd3fc;
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      font-family: "Fira Code", Consolas, monospace;
-      font-size: 0.9em;
-    }
+.qa-card p, .qa-card ul {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  margin-bottom: 1rem;
+}
 
-    .source {
-      display: inline-block;
-      margin-top: 0.5rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+.qa-card strong {
+  color: #fff;
+  font-weight: 600;
+}
 
-    .source a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+.qa-card ul {
+  padding-left: 1.25rem;
+}
 
-    .source a:hover {
-      text-decoration: underline;
-    }
+.qa-card li {
+  margin-bottom: 0.5rem;
+}
 
-    footer {
-      text-align: center;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+.qa-card li::marker {
+  color: var(--accent-cicd);
+}
+
+/* Blocos de código inline */
+code {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-family: "Fira Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88em;
+}
+
+/* Etiqueta de Fonte */
+.source {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.source a {
+  color: var(--accent-cicd);
+  text-decoration: none;
+  margin-left: 0.35rem;
+  font-weight: 500;
+}
+
+.source a:hover {
+  text-decoration: underline;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Ajustes para dispositivos móveis */
+@media (max-width: 600px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+  }
+
+  .qa-card {
+    padding: 1.25rem;
+  }
+}
