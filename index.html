@@ -93,6 +93,48 @@
       </ul>
       <span class="source">Fonte: <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git SCM - Documentação Oficial</a></span>
     </article>
+        <article class="qa-card">
+      <h3>12. O que é um commit no Git?</h3>
+      <p>Um <strong>commit</strong> é um ponto de salvamento (ou <em>snapshot</em>) das alterações preparadas no repositório em um determinado momento. Cada commit recebe um identificador único (hash SHA-1), registra quem fez a mudança, quando ela ocorreu e exige uma mensagem descritiva explicando o que foi alterado.</p>
+      <span class="source">Fonte: <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git SCM - Gravando Alterações</a></span>
+    </article>
+
+    <article class="qa-card">
+      <h3>13. O que é um branch no Git e como ele é usado?</h3>
+      <p>Um <strong>branch</strong> (ramificação) é uma linha independente de desenvolvimento que aponta para um commit específico. Ele permite que os desenvolvedores criem novas funcionalidades, testem ideias ou corrijam bugs de forma isolada, sem afetar o código principal (geralmente chamado de <code>main</code> ou <code>master</code>).</p>
+      <span class="source">Fonte: <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git SCM - Branches em Resumo</a></span>
+    </article>
+
+    <article class="qa-card">
+      <h3>14. O que é um merge no Git e como é realizado?</h3>
+      <p>O <strong>merge</strong> é o processo de unir o histórico de dois branches diferentes, integrando as alterações de uma ramificação secundária de volta à principal. Ele é realizado posicionando-se no branch de destino (ex: <code>git checkout main</code>) e executando o comando <code>git merge nome-do-branch</code>.</p>
+      <span class="source">Fonte: <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git SCM - Básico de Branch e Merge</a></span>
+    </article>
+
+    <article class="qa-card">
+      <h3>15. O que é um conflito de merge no Git e como ele é realizado?</h3>
+      <p>Um <strong>conflito de merge</strong> ocorre quando duas alterações diferentes modificam exatamente a mesma linha de um arquivo (ou quando um arquivo é apagado em um branch e editado em outro) e o Git não consegue decidir qual versão manter. Para resolvê-lo, o desenvolvedor abre o arquivo marcado, escolhe ou combina manualmente o código desejado, remove os marcadores do Git (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) e finaliza com um novo <code>git add</code> e <code>git commit</code>.</p>
+      <span class="source">Fonte: <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Docs - Resolvendo conflitos de merge</a></span>
+    </article>
+
+    <article class="qa-card">
+      <h3>16. O que é o GitHub e como ele se relaciona com o Git?</h3>
+      <p>O <strong>GitHub</strong> é uma plataforma online de hospedagem de código-fonte e colaboração baseada na nuvem. Enquanto o <strong>Git</strong> é a ferramenta local que gerencia o controle de versão no computador do desenvolvedor, o GitHub funciona como o servidor remoto centralizado onde as equipes armazenam repositórios, revisam códigos via <em>Pull Requests</em>, gerenciam tarefas (<em>Issues</em>) e executam pipelines de CI/CD (<em>GitHub Actions</em>).</p>
+      <span class="source">Fonte: <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Docs - Sobre o GitHub e o Git</a></span>
+    </article>
+
+    <article class="qa-card">
+      <h3>17. Quais são algumas melhores práticas para trabalhar com o Git em equipes de desenvolvimento?</h3>
+      <ul>
+        <li><strong>Commits pequenos e atômicos:</strong> Agrupar apenas alterações relacionadas a uma única tarefa ou correção, com mensagens claras e padronizadas.</li>
+        <li><strong>Uso estratégico de branches:</strong> Nunca trabalhar diretamente na branch <code>main</code>; criar branches específicos para cada feature ou correção (ex: <code>feature/login</code>).</li>
+        <li><strong>Revisão de código (Code Review):</strong> Utilizar <em>Pull Requests</em> para que outros membros revisem o código antes de integrá-lo ao projeto principal.</li>
+        <li><strong>Atualização frequente:</strong> Executar <code>git pull</code> regularmente para manter o repositório local sincronizado e evitar conflitos extensos.</li>
+        <li><strong>Uso do arquivo <code>.gitignore</code>:</strong> Evitar versionar arquivos temporários, dependências pesadas (como <code>node_modules</code>) ou senhas/chaves de API.</li>
+      </ul>
+      <span class="source">Fonte: <a href="https://atlassian.com" target="_blank" rel="noopener noreferrer">Atlassian - Fluxos de trabalho e boas práticas Git</a></span>
+    </article>
+
 
     <footer>
       <p>Desenvolvido para Portfólio Técnico &bull; Conteúdo fundamentado em documentação oficial.</p>
